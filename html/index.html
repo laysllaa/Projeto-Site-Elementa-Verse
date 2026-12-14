@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElementaVerse</title>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <img src="imagens/Logo Elementa Verse.svg"
+             width="150"
+             alt="Logo ElementaVerse">
+    </header>
+
+    <!-- Menu de navegação -->
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="universoavatar.html" target="_blank">Universo Avatar</a>
+        <a href="sobre.html" target="_blank">Sobre Nós</a>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main>
+
+        <!-- Banner -->
+        <section class="hero-banner"
+                 aria-label="banner">
+
+            <video class="hero-bg"
+                width="1920" height="800"
+                autoplay
+                muted
+                loop
+                playsinline>
+                <source src="imagens/Hero Banner Video Avatar .mp4" type="video/mp4"> 
+            </video>
+
+            <div class="hero-conteudo">
+
+                <h1 id="titulo-banner">
+                    Um mundo. Quatro elementos.
+                    Infinitas histórias.
+                </h1>
+
+                <p>
+                    Entre em um universo onde água, terra, fogo e ar se conectam.
+                    Explore as histórias, os personagens e as aventuras que marcaram
+                    gerações no mundo de Avatar.
+                </p>
+
+            </div>
+
+            <!-- Botões -->
+            <a href="filmeseseries.html" target="_blank">
+                <button type="button">Explorar Filmes</button>
+            </a>
+
+            <a href="curiosidades.html" target="_blank">
+                <button type="button">Curiosidades</button>
+            </a>
+
+        </section>
+
+        <!-- Seção dos elementos -->
+        <section aria-labelledby="titulo-elementos">
+
+            <h1 id="titulo-elementos">
+                Quatro elementos, uma única harmonia
+            </h1>
+
+            <ul class="grade-cards">
+
+                <!-- Água -->
+                <li class="grade-cards__item">
+                    <article class="card">
+
+                        <img src="imagens/simbolo agua.jpg"
+                             width="400"
+                             alt="Símbolo da Água">
+
+                        <h3>
+                            <a href="tribos/triboagua.html" target="_blank">
+                                Água
+                            </a>
+                        </h3>
+
+                    </article>
+                </li>
+
+                <!-- Terra -->
+                <li class="grade-cards__item">
+                    <article class="card">
+
+                        <img src="imagens/simbolo terra.jpg"
+                             width="400"
+                             alt="Símbolo da Terra">
+
+                        <h3>
+                            <a href="tribos/reinoterra.html" target="_blank">
+                                Terra
+                            </a>
+                        </h3>
+
+                    </article>
+                </li>
+
+                <!-- Fogo -->
+                <li class="grade-cards__item">
+                    <article class="card">
+
+                        <img src="imagens/simbolo fogo.png"
+                             width="400"
+                             alt="Símbolo do Fogo">
+
+                        <h3>
+                            <a href="tribos/nacaofogo.html" target="_blank">
+                                Fogo
+                            </a>
+                        </h3>
+
+                    </article>
+                </li>
+
+                <!-- Ar -->
+                <li class="grade-cards__item">
+                    <article class="card">
+
+                        <img src="imagens/simbolo ar.jpg"
+                             width="400"
+                             alt="Símbolo do Ar">
+
+                        <h3>
+                            <a href="tribos/temploar.html" target="_blank">
+                                Ar
+                            </a>
+                        </h3>
+
+                    </article>
+                </li>
+
+            </ul>
+
+        </section>
+
+        <h1>Quer receber mais infomações do nosso conteudo?</h1>
+
+        <form>
+            <label for="nome">Seu nome:</label>
+            <input type="text" id="nome" name="nome">
+
+            <label for="email">Seu email:</label>
+            <input type="email" id="email" name="email">
+
+            <button type="submit">Enviar</button>
+        </form>
+
+<footer>
+    <p>© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+
+
+</body>
+</html>
