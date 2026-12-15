@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ElementaVerse</title>
+    <link rel="stylesheet" href="style_index.css">
 </head>
 
 <body>
@@ -12,59 +13,72 @@
     <!-- Cabeçalho -->
     <header>
         <img src="imagens/Logo Elementa Verse.svg"
-             width="150"
-             alt="Logo ElementaVerse">
+        width="120"
+             alt="Logo ElementaVerse" class="logo">
+        
+            <!-- Menu de navegação -->
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="universoavatar.html" target="_blank">Universo Avatar</a>
+            <a href="sobre.html" target="_blank">Sobre Nós</a>
+        </nav>
+
     </header>
 
-    <!-- Menu de navegação -->
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="universoavatar.html" target="_blank">Universo Avatar</a>
-        <a href="sobre.html" target="_blank">Sobre Nós</a>
-    </nav>
-
-    <!-- Conteúdo principal -->
-    <main>
-
-        <!-- Banner -->
-        <section class="hero-banner"
+    <!-- Banner -->
+    <section class="hero-banner"
                  aria-label="banner">
 
-            <video class="hero-bg"
+        <video class="hero-bg"
                 width="1920" height="800"
                 autoplay
                 muted
                 loop
                 playsinline>
                 <source src="imagens/Hero Banner Video Avatar .mp4" type="video/mp4"> 
-            </video>
+        </video>
 
-            <div class="hero-conteudo">
+        <div class="hero-conteudo">
 
-                <h1 id="titulo-banner">
+            <h1 id="titulo-banner">
                     Um mundo. Quatro elementos.
                     Infinitas histórias.
-                </h1>
+            </h1>
 
-                <p>
+            <p>
                     Entre em um universo onde água, terra, fogo e ar se conectam.
                     Explore as histórias, os personagens e as aventuras que marcaram
                     gerações no mundo de Avatar.
-                </p>
+            </p>
 
-            </div>
+        </div>
 
-            <!-- Botões -->
-            <a href="filmeseseries.html" target="_blank">
+        <!-- Botões -->
+        <a href="filmeseseries.html" target="_blank">
                 <button type="button">Explorar Filmes</button>
-            </a>
+        </a>
 
-            <a href="curiosidades.html" target="_blank">
+        <a href="curiosidades.html" target="_blank">
                 <button type="button">Curiosidades</button>
-            </a>
+        </a>
 
-        </section>
+    </section>
 
+    <!-- Elementos -->
+
+    <!-- 1. Agua -->
+    <section class="elemento" aria-label="conteudo principal">
+        <div class="palco">
+            <video src="imagens/MicrosoftTeams-video.mp4"></video>
+
+        </div>
+
+
+
+    </section>
+
+    <!-- Conteúdo principal -->
+    <main>
         <!-- Seção dos elementos -->
         <section aria-labelledby="titulo-elementos">
 

@@ -1,0 +1,153 @@
+/* Seletor html vai selecionar o elemento raiz da pagina */
+/* -widht define a largura do elemento;
+- height define a altura do elemento;
+-margin vai alterar margens externas do elemento ;
+-padding vai alterar espaçamentos internos do elemento;
+
+Usar o 100% significa que o elemento vai ocupar toda 
+a altura ou largura disponivel do elemento pai*/
+
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+/* --------------------------------------------------------------- */
+
+/* body representa o corpo da página.
+ É nele que fica praticamente todo o conteúdo visível do site.
+ 
+ overflow: controla o excesso de conteúdo;
+y: representa o eixo vertical;
+scroll: permite rolar o conteúdo;
+x: representa o eixo horizontal;
+hidden: esconde o conteúdo que ultrapassa os limites;
+*/
+
+body {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+/* --------------------------------------------------------------- */
+/*
+3.1
+    position: relative- Define o tipo de posicionamento do elemento;
+    static- Posicionamento padrão;
+    relative - Permite deslocar o elemento em relação à sua posição original;
+    absolute - Posiciona em relação ao ancestral posicionado mais próximo;
+    fixed - Fixa o elemento em relação à janela;
+    sticky - Combina comportamento relativo e fixo durante a rolagem;
+
+3.2 display: block - Define como o elemento será exibido;
+    block significa que o elemento se comporta como um bloco;
+    inline: elemento na mesma linha, sem comportamento normal de bloco;
+    inline-block: fica na mesma linha, mas aceita largura e altura;
+    flex: cria um sistema flexível de organização;
+    grid: cria um sistema de organização em linhas e colunas;
+    none: esconde o elemento e remove seu espaço do layout;
+
+3.3 top, left, 
+    top: Define a distância em relação à parte superior de referência do posicionamento;
+    left: Define a distância em relação ao lado esquerdo de referência;
+
+3.4 background-color
+    Define a cor de fundo do elemento.
+
+3.5 background-repeat: no-repeat;
+    Controla se a imagem de fundo deve se repetir.
+
+    valores:
+    repeat: repete a imagem;
+    no-repeat: não repete;
+    repeat-x: repete horizontalmente;
+    repeat-y: repete verticalmente;
+
+3.6 background-image
+    Define uma imagem como plano de fundo.
+
+3.7 background-position: top center
+    Define onde a imagem será posicionada dentro do elemento.
+
+    top: posiciona pela parte superior.
+    center: centraliza horizontalmente.
+
+3.8 background-size: cover;
+    Ela faz a imagem cobrir toda a área disponível do elemento.
+
+3.9 background-size: contain;
+    a imagem inteira fica visível, mas pode sobrar espaço vazio.
+
+3.10 overflow: hidden;
+    Esconde tudo que ultrapassar os limites do cabeçalho.
+
+*/
+
+header {
+    position: relative;
+    display: flex;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 5%;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+    overflow: hidden;
+
+    justify-content: center;
+    align-items: center;
+
+}
+
+/* ------------------------------------------------------------------------ */
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+/* --------------------------------------------------------------------- */
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    
+}
+
+.hero-bg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.logo {
+    position: absolute;
+    left: 40px;
+}
