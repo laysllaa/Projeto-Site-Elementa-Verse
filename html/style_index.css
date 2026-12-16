@@ -1,3 +1,32 @@
+
+/* Paleta de cores do degrade */
+:root {
+    /* Agua */
+    --agua: rgb(44, 108, 182);
+    --agua-escuro: rgb(25, 27, 66);
+    --agua-claro: rgb(187, 233, 255);
+
+    /* Terra */
+    --terra: rgb(93,157,8);
+    --terra-escuro: rgb(9,48,3);
+    --terra-claro: rgb(221, 246, 116);
+
+    /* Ar */
+    --ar: rgb(82,130,130);
+    --ar-escuro: rgb(64,94, 94);
+    --ar-claro: rgb(136,155, 153);
+
+    /* Fogo */
+    --fogo: rgb(188,1,10);
+    --fogo-escuro: rgb(48,6,7);
+    --fogo-claro: rgb(246, 234, 26);
+
+    --altura-secao: 300vh;
+    --altura-degrade: 350px;
+    --zoom-inicial: 3;
+}
+
+
 /* Seletor html vai selecionar o elemento raiz da pagina */
 /* -widht define a largura do elemento;
 - height define a altura do elemento;
@@ -7,6 +36,9 @@
 Usar o 100% significa que o elemento vai ocupar toda 
 a altura ou largura disponivel do elemento pai*/
 
+* {
+    box-sizing:border-box;
+}
 
 html {
     width: 100%;
@@ -33,6 +65,7 @@ body {
     overflow-x: hidden;
     margin: 0;
     padding: 0;
+    background-color: var(--agua-escuro);
 }
 /* --------------------------------------------------------------- */
 /*
@@ -115,7 +148,7 @@ nav {
     gap: 30px;
 }
 /* --------------------------------------------------------------------- */
-
+/* hero banner */
 .hero-banner {
     position: relative;
     width: 100%;
@@ -126,7 +159,7 @@ nav {
     
 }
 
-.hero-bg {
+.hero-video {
     display: block;
     width: 100%;
     height: 100%;
@@ -138,10 +171,13 @@ nav {
     content: "";
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: min(var(--altura-degrade), 100%);
     background: linear-gradient(
         to bottom,
         transparent 50%,
-        rgba(0, 0, 0, 0.8) 100%
+        rgba(0, 0, 0, 0.8) 85%,
+        var(--agua-escuro) 100%
     );
     z-index: 1;
     pointer-events: none;
@@ -150,4 +186,151 @@ nav {
 .logo {
     position: absolute;
     left: 40px;
+}
+/* ----------------------------------------- */
+.apresentacao {
+    width: 100%;
+    height: var(--altura-secao);
+}
+
+/* cores de fundo dos elementos */
+.agua {
+    background-color: var(--agua-escuro);
+}
+
+.terra {
+    background-color: var(--terra-escuro);
+}
+
+.fogo {
+    background-color: var(--fogo-escuro);
+}
+
+.ar {
+    background-color: var(--ar-escuro);
+}
+
+/* palco da animação */
+.palco {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    overflow: hidden;
+
+    view-timeline-name: --rolagem;
+    view-timeline-axis: block;
+}
+
+/* imagens dos elementos */
+
+.elemento {
+    display:block;
+    width: 500px;
+    max-width: 80vw;
+    max-height: 55vh;
+    object-fit: contain;
+    transform-origin: center;
+    animation: zoomElemento 1ms linear both;
+    animation-timeline: --rolagem;
+    animation-range: contain 0% contain 80%;
+}
+
+/* animação do zoom */
+
+@keyframes zoomElemento {
+    from {
+        transform: scale(var(--zoom-inicial));
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* informações dos elementos */
+.informacoes {
+    text-align: center;
+    animation: revelarInformacoes 1ms linear both;
+    animation-timeline: --rolagem;
+    animation-range: contain 70% contain 100%;
+}
+
+.informacoes h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+.informacoes p {
+    font-size: clamp(16px, 2vw, 22px);
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+/* cores dos titulos */
+
+.agua h1 {
+    color: var(--agua-claro);
+}
+
+.terra h1 {
+    color: var(--terra-claro);
+}
+
+.ar h1 {
+    color: var(--ar-claro);
+}
+
+.fogo h1 {
+    color: var(--fogo-claro);
+}
+
+/* animação dos textos */
+
+@keyframes revelarInformacoes {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* configuração do degrade */
+
+.degrade {
+    width: 100%;
+    height: var(--altura-degrade);
+}
+
+.degrade-agua-terra {
+    background:linear-gradient(
+        to bottom,
+        var(--agua-escuro) 0%,
+        var(--terra-escuro) 100%
+    );
+}
+
+.degrade-terra-fogo {
+    background:linear-gradient(
+        to bottom,
+        var(--terra-escuro) 0%,
+        var(--fogo-escuro) 100%
+    );
+}
+
+.degrade-fogo-ar {
+    background:linear-gradient(
+        to bottom,
+        var(--fogo-escuro) 0%,
+        var(--ar-escuro) 100%
+    );
 }
