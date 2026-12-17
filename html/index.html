@@ -1,135 +1,233 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="animacao-ativa">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ElementaVerse: uma jornada pelos quatro elementos do universo Avatar.">
+
     <title>ElementaVerse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style_index.css">
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
-    <header>
-        <img src="imagens/Logo Elementa Verse.svg"
-        width="120"
-             alt="Logo ElementaVerse" class="logo">
-        
-            <!-- Menu de navegação -->
-        <nav>
-            <a href="index.html">HOME</a>
-            <a href="universoavatar.html" target="_blank">Universo Avatar</a>
-            <a href="sobre.html" target="_blank">Sobre Nós</a>
+    <a class="pular-link" href="#agua">
+        Pular para os elementos
+    </a>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+
+        <a class="logo-link" href="index.html">
+            <img class="logo"
+                 src="imagens/Logo Elementa Verse.svg"
+                 width="120"
+                 alt="ElementaVerse - Página inicial">
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+
+            <a href="index.html" aria-current="page">
+                HOME
+            </a>
+
+            <a href="universoavatar.html"
+               target="_blank"
+               rel="noopener">
+                UNIVERSO AVATAR
+            </a>
+
+            <a href="sobre.html"
+               target="_blank"
+               rel="noopener">
+                SOBRE NÓS
+            </a>
+
         </nav>
 
     </header>
 
-    <!-- Banner -->
-    <section class="hero-banner"
-                 aria-label="banner">
+    <main>
 
-        <video class="hero-video"
-                width="1920" height="800"
-                autoplay
-                muted
-                loop
-                playsinline>
-                <source src="imagens/Hero Banner Video Avatar .mp4" type="video/mp4"> 
-        </video>
+        <!-- ABERTURA CINEMATOGRÁFICA -->
+        <section class="abertura" aria-labelledby="titulo-principal">
 
-        <div class="hero-conteudo">
+            <!-- Vídeo -->
+            <div class="hero-banner">
 
-            <h1 id="titulo-banner">
-                    Um mundo. Quatro elementos.
-                    Infinitas histórias.
-            </h1>
+                <video class="hero-video"
+                       autoplay
+                       muted
+                       loop
+                       playsinline
+                       preload="auto"
+                       aria-hidden="true"
+                       tabindex="-1">
 
-            <p>
-                    Entre em um universo onde água, terra, fogo e ar se conectam.
-                    Explore as histórias, os personagens e as aventuras que marcaram
-                    gerações no mundo de Avatar.
-            </p>
+                    <source
+                        src="./imagens/Hero Banner Video Avatar .mp4"
+                        type="video/mp4">
 
-        </div>
+                </video>
 
-        <!-- Botões -->
-        <a href="filmeseseries.html" target="_blank">
-                <button type="button">Explorar Filmes</button>
-        </a>
-
-        <a href="curiosidades.html" target="_blank">
-                <button type="button">Curiosidades</button>
-        </a>
-
-    </section>
-
-    <!-- Elementos -->
-
-    <!-- 1. Agua -->
-    <section class="apresentacao agua" aria-label="conteudo principal">
-        <div class="palco">
-            <img class="elemento" src="imagens/simbolo agua.jpg" alt="">
-            <div class="informacoes">
-                <h1>ÁGUA</h1>
-                <p>Suas tribos tiram força da lua e fluem com as marés.</p>
             </div>
-        </div>
-    </section>
 
-    <!-- 2. Terra -->
-     <section class="apresentacao terra" aria-label="conteudo principal">
-        <div class="palco">
-            <img class="elemento" src="imagens/simbolo terra.jpg" alt="">
-            <div class="informacoes">
-                <h1>TERRA</h1>
-                <p>Um reino de vontade inabalável, confiável e forte.</p>
+            <!-- Título animado -->
+            <div class="hero-conteudo">
+
+                <h1 id="titulo-principal" class="titulo-avatar">
+                    AVATAR
+                </h1>
+
             </div>
-        </div>
-    </section>
 
-    <!-- Fogo -->
-     <section class="apresentacao fogo" aria-label="conteudo principal">
-        <div class="palco">
-            <img class="elemento" src="imagens/simbolo fogo.png" alt="">
-            <div class="informacoes">
-                <h1>FOGO</h1>
-                <p>Uma nação capaz de grande destruição, mas também de grande acolhimento.</p>
+        </section>
+
+
+        <!-- ELEMENTO 01 — ÁGUA -->
+        <section id="agua"
+                 class="elemento-secao agua"
+                 aria-labelledby="titulo-agua">
+
+            <div class="palco">
+
+                <img class="simbolo"
+                     src="imagens/simbolo agua.jpg"
+                     width="320"
+                     height="320"
+                     alt="Símbolo da Água">
+
+                <h2 id="titulo-agua">AGUA</h2>
+
+                <p>
+                    Suas tribos tiram força da lua
+                    e fluem com as marés.
+                </p>
+
             </div>
-        </div>
-    </section>
 
-    <!-- Ar -->
-     <section class="apresentacao ar" aria-label="conteudo principal">
-        <div class="palco">
-            <img class="elemento" src="imagens/simbolo ar.jpg" alt="">
-            <div class="informacoes">
-                <h1>AR</h1>
-                <p>Nômades pacíficos com o poder de um furacão, mas o espírito de uma brisa suave.</p>
+        </section>
+
+
+        <!-- ELEMENTO 02 — TERRA -->
+        <section class="elemento-secao terra"
+                 aria-labelledby="titulo-terra">
+
+            <div class="palco">
+
+                <img class="simbolo"
+                     src="imagens/simbolo terra.jpg"
+                     width="320"
+                     height="320"
+                     alt="Símbolo da Terra">
+
+                <h2 id="titulo-terra">TERRA</h2>
+
+                <p>
+                    Um reino de vontade inabalável,
+                    confiável e forte.
+                </p>
+
             </div>
-        </div>
-    </section>
 
-    <!-- Conteúdo principal -->
-   
-
-        <h1>Quer receber mais infomações do nosso conteudo?</h1>
-
-        <form>
-            <label for="nome">Seu nome:</label>
-            <input type="text" id="nome" name="nome">
-
-            <label for="email">Seu email:</label>
-            <input type="email" id="email" name="email">
-
-            <button type="submit">Enviar</button>
-        </form>
-
-<footer>
-    <p>© 2026 - Todos os direitos reservados.</p>
-</footer>
+        </section>
 
 
+        <!-- ELEMENTO 03 — FOGO -->
+        <section class="elemento-secao fogo"
+                 aria-labelledby="titulo-fogo">
+
+            <div class="palco">
+
+                <img class="simbolo"
+                     src="imagens/simbolo fogo.png"
+                     width="320"
+                     height="320"
+                     alt="Símbolo do Fogo">
+
+                <h2 id="titulo-fogo">FOGO</h2>
+
+                <p>
+                    Uma nação capaz de grande destruição,
+                    mas também de grande acolhimento.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ELEMENTO 04 — AR -->
+        <section class="elemento-secao ar"
+                 aria-labelledby="titulo-ar">
+
+            <div class="palco">
+
+                <img class="simbolo"
+                     src="imagens/simbolo ar.jpg"
+                     width="320"
+                     height="320"
+                     alt="Símbolo do Ar">
+
+                <h2 id="titulo-ar">AR</h2>
+
+                <p>
+                    Nômades pacíficos com o poder de um
+                    furacão, mas o espírito de uma brisa suave.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMULÁRIO -->
+        <section class="newsletter"
+                 aria-labelledby="titulo-newsletter">
+
+            <h2 id="titulo-newsletter">
+                Quer receber mais informações do nosso conteúdo?
+            </h2>
+
+            <form class="formulario">
+
+                <label for="nome">Nome</label>
+
+                <input type="text"
+                       id="nome"
+                       name="nome"
+                       autocomplete="name"
+                       required>
+
+                <label for="email">E-mail</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       autocomplete="email"
+                       required>
+
+                <button type="submit">
+                    Enviar
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <p>© 2026 - Todos os direitos reservados.</p>
+
+    </footer>
 
 </body>
 </html>

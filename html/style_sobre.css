@@ -1,0 +1,660 @@
+/* ==========================================
+   01. FONTES PERSONALIZADAS
+========================================== */
+
+@font-face {
+    font-family: "Avatar Airbender";
+
+    src: url("avatar-airbender/avatar-airbender/Avatar Airbender.ttf")
+         format("truetype");
+
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: "Avatar Sub";
+
+    src: url("Avatar-the-last-Airbender-Font/Herculanum.woff2")
+         format("woff2");
+
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ==========================================
+   02. VARIÁVEIS
+========================================== */
+
+:root {
+
+    /* Cores */
+
+    --fundo: #fcf0d7;
+
+    --texto: #101c20;
+
+    --brilho: #f5d78e;
+
+
+    /* Fontes */
+
+    --fonte-titulo: "Avatar Airbender", Georgia, serif;
+
+    --fonte-texto: "Avatar Sub", Georgia, serif;
+
+
+    /* Configurações dos banners */
+
+    --posicao-banner: center;
+
+    --posicao-video: center;
+
+    --tamanho-avatar: clamp(40px, 12vw, 180px);
+
+}
+
+
+/* ==========================================
+   03. CONFIGURAÇÕES GERAIS
+========================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+
+html {
+
+    background-color: var(--fundo);
+
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
+}
+
+
+body {
+
+    width: 100%;
+
+    background-color: var(--fundo);
+
+    color: var(--texto);
+
+    font-family: var(--fonte-texto);
+
+    line-height: 1.6;
+
+}
+
+
+img,
+video {
+
+    display: block;
+
+    max-width: 100%;
+
+}
+
+
+h1,
+h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-weight: 400;
+
+    line-height: 1.1;
+
+}
+
+
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+
+    outline: 2px solid var(--brilho);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   04. ATALHO DE ACESSIBILIDADE
+========================================== */
+
+.pular-link {
+
+    position: fixed;
+
+    top: 0.5rem;
+    left: 50%;
+
+    z-index: 1001;
+
+    padding: 0.5rem 1rem;
+
+    background: var(--fundo);
+
+    color: var(--texto);
+
+    transform: translate(-50%, -200%);
+
+}
+
+
+.pular-link:focus {
+
+    transform: translate(-50%, 0);
+
+}
+
+
+/* ==========================================
+   05. CABEÇALHO
+========================================== */
+
+.cabecalho {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+
+    padding: clamp(0.75rem, 2vw, 1.5rem)
+             clamp(1rem, 4vw, 3rem);
+
+    background: transparent;
+
+}
+
+
+/* Logotipo */
+
+.logo {
+
+    width: clamp(80px, 9vw, 120px);
+
+    height: auto;
+
+    filter: drop-shadow(
+        0 2px 8px rgb(0 0 0 / 0.6)
+    );
+
+}
+
+
+/* ==========================================
+   06. MENU DE NAVEGAÇÃO
+========================================== */
+
+.menu {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: clamp(0.25rem, 1.5vw, 1.5rem);
+
+    padding: 0.5rem clamp(0.75rem, 2vw, 1.75rem);
+
+    border: 1px solid rgb(255 255 255 / 0.22);
+
+    border-radius: 999px;
+
+    background:
+
+        linear-gradient(
+            rgb(255 255 255 / 0.1),
+            rgb(255 255 255 / 0.1)
+        ),
+
+        rgb(16 28 32 / 0.5);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    backdrop-filter: blur(14px);
+
+}
+
+
+/* Links do menu */
+
+.menu a {
+
+    position: relative;
+
+    padding: 0.35rem 0.4rem;
+
+    font-family: var(--fonte-texto);
+
+    font-size: clamp(0.75rem, 1.3vw, 1rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.08em;
+
+    color: var(--fundo);
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.35s ease,
+        text-shadow 0.35s ease;
+
+}
+
+
+/* Brilho ao passar o mouse */
+
+.menu a:hover,
+.menu a:focus-visible {
+
+    color: var(--brilho);
+
+    text-shadow:
+        0 0 5px var(--brilho),
+        0 0 12px var(--brilho),
+        0 0 20px var(--brilho);
+
+}
+
+
+.menu a:hover::after,
+.menu a:focus-visible::after,
+.menu a[aria-current="page"]::after {
+
+    width: 90%;
+
+}
+
+
+/* Título AVATAR */
+
+.titulo-avatar {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: var(--tamanho-avatar);
+
+    font-weight: 400;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    letter-spacing: 5px;
+
+    margin: 0;
+
+    text-shadow:
+
+        0 0 10px rgb(0 0 0 / 0.4),
+
+        0 0 30px rgb(0 0 0 / 0.5);
+
+}
+
+
+/* ==========================================
+   10. CONTEÚDO — UNIVERSO AVATAR
+========================================== */
+
+#texto-sobre {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 100px 5%;
+
+    text-align: center;
+
+}
+
+
+/* Título da seção */
+
+#texto-sobre h2 {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: clamp(35px, 6vw, 80px);
+
+    font-weight: 400;
+
+    color: var(--texto);
+
+    margin-bottom: 40px;
+
+}
+
+
+/* Parágrafos */
+
+#texto-sobre p {
+
+    font-family: var(--fonte-texto);
+
+    font-size: clamp(17px, 2vw, 22px);
+
+    line-height: 1.9;
+
+    color: var(--texto);
+
+    margin-bottom: 30px;
+
+}
+
+
+/* Subtítulo */
+
+#texto-sobre .subtitulo {
+
+    font-size: clamp(20px, 2.5vw, 28px);
+
+    margin-bottom: 50px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* Frase de encerramento */
+
+#texto-sobre .frase-final {
+
+    font-size: clamp(22px, 3vw, 32px);
+
+    margin-top: 60px;
+
+    margin-bottom: 0;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   11. HERO BANNER FINAL — VÍDEO
+========================================== */
+
+.hero-banner-final {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    z-index: 0;
+
+}
+
+
+/* Proporções do vídeo */
+
+.hero-video {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: var(--posicao-video);
+
+}
+
+
+/* ==========================================
+   12. DEGRADÊ SUPERIOR DO VÍDEO
+========================================== */
+
+.hero-banner-final::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
+        to bottom,
+
+        var(--fundo) 0%,
+
+        rgb(252 240 215 / 0.7) 10%,
+
+        rgb(252 240 215 / 0.25) 25%,
+
+        transparent 45%,
+
+        transparent 100%
+
+    );
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   13. RESPONSIVIDADE — TABLETS
+========================================== */
+
+@media (max-width: 1024px) {
+
+    .cabecalho {
+
+        padding: 15px 20px;
+
+    }
+
+
+    .menu {
+
+        gap: 10px;
+
+        padding: 10px 20px;
+
+    }
+
+
+    .logo {
+
+        width: 100px;
+
+    }
+
+
+    #texto-sobre {
+
+        padding: 80px 7%;
+
+    }
+
+}
+
+
+/* ==========================================
+   14. RESPONSIVIDADE — CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .cabecalho {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+        padding: 12px 10px;
+
+    }
+
+
+    .logo {
+
+        width: 80px;
+
+    }
+
+
+    .menu {
+
+        max-width: 100%;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 8px;
+
+        padding: 10px 15px;
+
+    }
+
+
+    .menu a {
+
+        font-size: clamp(10px, 2.5vw, 14px);
+
+        letter-spacing: 0;
+
+    }
+
+
+    .titulo-avatar {
+
+        font-size: clamp(40px, 14vw, 100px);
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .banner-imagem {
+
+        object-position: center;
+
+    }
+
+
+    .hero-video {
+
+        object-position: center;
+
+    }
+
+
+    #texto-sobre {
+
+        padding: 60px 8%;
+
+    }
+
+
+    #texto-sobre h2 {
+
+        font-size: 40px;
+
+        margin-bottom: 30px;
+
+    }
+
+
+    #texto-sobre p {
+
+        font-size: 17px;
+
+        line-height: 1.8;
+
+    }
+
+
+    #texto-sobre .subtitulo {
+
+        font-size: 22px;
+
+    }
+
+
+    #texto-sobre .frase-final {
+
+        font-size: 24px;
+
+    }
+
+}
+
+
+/* ==========================================
+   15. ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none;
+
+    }
+
+}
+
+.rodape {
+
+    padding: 2rem 1.5rem;
+
+    background: var(--fundo);
+
+    font-size: 0.8rem;
+
+    letter-spacing: 0.1em;
+
+    text-align: center;
+
+}

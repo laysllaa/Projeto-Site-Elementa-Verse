@@ -1,32 +1,230 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universo Avatar</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ElementaVerse: uma jornada pelos quatro elementos do universo Avatar.">
+
+    <title>Universo Avatar | ElementaVerse</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style_universo.css">
 </head>
 
 <body>
-    <!-- Cabeçalho -->
-    <header>
-        <img src="imagens/Logo Elementa Verse.svg"
-             width="150"
-             alt="Logo ElementaVerse">
+
+    <!-- ATALHO DE ACESSIBILIDADE -->
+
+    <a class="pular-link" href="#texto-sobre">
+        Pular para o conteúdo
+    </a>
+
+
+    <!-- ======================================
+         CABEÇALHO
+    ======================================= -->
+
+    <header class="cabecalho">
+
+        <a class="logo-link" href="index.html">
+
+            <img class="logo"
+                 src="imagens/Logo Elementa Verse.svg"
+                 width="120"
+                 alt="ElementaVerse - Página inicial">
+
+        </a>
+
+        <nav class="menu" aria-label="Menu principal">
+
+            <a href="index.html">
+                HOME
+            </a>
+
+            <a href="universoavatar.html"
+               aria-current="page">
+                UNIVERSO AVATAR
+            </a>
+
+            <a href="sobre.html">
+                SOBRE NÓS
+            </a>
+
+        </nav>
+
     </header>
 
-    <!-- Menu de navegação -->
-    <nav>
-        <a href="index.html">HOME</a>
-        <a href="universoavatar.html" target="_blank">Universo Avatar</a>
-        <a href="sobre.html" target="_blank">Sobre Nós</a>
-    </nav>
 
     <main>
-        <ul>
-            <li><a href="mapa_mundi.html">Mapa Mundi</a></li>
-            <li><a href="personagens.html">Personagens</a></li>
-            <li><a href="curiosidades.html">Curiosidades</a></li>
-        </ul>
+
+        <!-- ======================================
+             HERO BANNER — IMAGEM
+        ======================================= -->
+
+        <section class="abertura"
+                 aria-labelledby="titulo-principal">
+
+            <!-- Imagem de fundo -->
+
+            <div class="hero-banner">
+
+                <img class="banner-imagem"
+                     src="imagens/Equipe Avatar e Appa.jpg"
+                     alt="Equipe Avatar reunida com Appa">
+
+            </div>
+
+            <!-- Título principal -->
+
+            <div class="hero-conteudo">
+
+                <h1 id="titulo-principal"
+                    class="titulo-avatar">
+
+                    UNIVERSO AVATAR
+
+                </h1>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             TEXTO — UNIVERSO AVATAR
+        ======================================= -->
+
+        <section id="texto-sobre"
+                 aria-labelledby="titulo-universo">
+
+            <h2 id="titulo-universo">
+                Universo Avatar
+            </h2>
+
+            <p class="subtitulo">
+
+                Quatro elementos. Quatro nações.
+                Um mundo conectado pelo equilíbrio.
+
+            </p>
+
+            <p>
+
+                Em um universo onde a natureza e a espiritualidade
+                se entrelaçam, a humanidade desenvolveu a extraordinária
+                habilidade de dominar os quatro elementos: Água,
+                Terra, Fogo e Ar. Cada elemento representa não apenas
+                uma força da natureza, mas também uma filosofia,
+                uma identidade cultural e uma maneira de compreender
+                o mundo.
+
+            </p>
+
+            <p>
+
+                Entre as quatro nações, existe uma figura única
+                capaz de dominar todos os elementos: o Avatar.
+                Responsável por preservar o equilíbrio entre as
+                nações e estabelecer a conexão entre o mundo físico
+                e o espiritual, o Avatar carrega consigo a sabedoria
+                de suas vidas passadas e a responsabilidade de
+                proteger o futuro.
+
+            </p>
+
+            <p>
+
+                Das geleiras das Tribos da Água às imponentes
+                montanhas do Reino da Terra, das terras vulcânicas
+                da Nação do Fogo aos templos dos Nômades do Ar,
+                cada território guarda histórias, tradições e
+                ensinamentos que atravessam gerações.
+
+            </p>
+
+            <p>
+
+                Embarque em uma jornada pelas histórias de Aang
+                e Korra, descubra os segredos da dobra dos elementos,
+                explore antigas civilizações e conheça os personagens
+                que transformaram o destino desse universo.
+
+            </p>
+
+            <p>
+
+                Mais do que uma história sobre poderes extraordinários,
+                Avatar é uma jornada sobre identidade, transformação,
+                liberdade, responsabilidade e equilíbrio.
+
+            </p>
+
+            <p class="frase-final">
+
+                O equilíbrio não é um destino, mas uma jornada.
+
+            </p>
+
+        </section>
+
+
+        <!-- ======================================
+             HERO BANNER FINAL — VÍDEO
+        ======================================= -->
+
+        <section class="finalização"
+                 aria-labelledby="titulo-final">
+
+            <!-- Vídeo de fundo -->
+
+            <div class="hero-banner-final">
+
+                <video class="hero-video"
+                       autoplay
+                       muted
+                       loop
+                       playsinline
+                       preload="auto"
+                       aria-hidden="true"
+                       tabindex="-1">
+
+                    <source
+                        src="imagens/avatar-appa-sunset-flight_wallsflow.mp4"
+                        type="video/mp4">
+
+                </video>
+
+            </div>
+
+            <!-- Título final -->
+
+            <div class="hero-conteudo">
+
+                <h2 id="titulo-final"
+                    class="titulo-avatar">
+
+                    AVATAR
+
+                </h2>
+
+            </div>
+
+        </section>
+
     </main>
+
+     <!-- RODAPÉ -->
+    <footer class="rodape">
+
+        <p>© 2026 - Todos os direitos reservados.</p>
+
+    </footer>
+
 </body>
+
 </html>

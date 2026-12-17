@@ -1,336 +1,1317 @@
+/* ==========================================
+   01. FONTE PERSONALIZADA
+========================================== */
 
-/* Paleta de cores do degrade */
-:root {
-    /* Agua */
-    --agua: rgb(44, 108, 182);
-    --agua-escuro: rgb(25, 27, 66);
-    --agua-claro: rgb(187, 233, 255);
+@font-face {
+    font-family: "Avatar Airbender";
 
-    /* Terra */
-    --terra: rgb(93,157,8);
-    --terra-escuro: rgb(9,48,3);
-    --terra-claro: rgb(221, 246, 116);
+    src: url("avatar-airbender/avatar-airbender/Avatar Airbender.ttf")
+         format("truetype");
 
-    /* Ar */
-    --ar: rgb(82,130,130);
-    --ar-escuro: rgb(64,94, 94);
-    --ar-claro: rgb(136,155, 153);
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
 
-    /* Fogo */
-    --fogo: rgb(188,1,10);
-    --fogo-escuro: rgb(48,6,7);
-    --fogo-claro: rgb(246, 234, 26);
+@font-face {
+    font-family: "Avatar Sub";
 
-    --altura-secao: 300vh;
-    --altura-degrade: 350px;
-    --zoom-inicial: 3;
+    src: url(Avatar-the-last-Airbender-Font/Herculanum.woff2) format('woff2');
+
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
 }
 
 
-/* Seletor html vai selecionar o elemento raiz da pagina */
-/* -widht define a largura do elemento;
-- height define a altura do elemento;
--margin vai alterar margens externas do elemento ;
--padding vai alterar espaçamentos internos do elemento;
+/* ==========================================
+   02. VARIÁVEIS
+========================================== */
 
-Usar o 100% significa que o elemento vai ocupar toda 
-a altura ou largura disponivel do elemento pai*/
+:root {
 
-* {
-    box-sizing:border-box;
+    /* Cores */
+
+    --fundo: #101c20;
+    --texto: #fcf0d7;
+    --brilho: #f5d78e;
+
+    --agua: #123d60;
+    --terra: #3e552d;
+    --fogo: #7a2e20;
+    --ar: #b2a58c;
+
+    /* Cores intermediárias dos degradês */
+
+    --agua-terra: #1c3b3a;
+    --terra-fogo: #4b3a22;
+    --fogo-ar: #86604a;
+    --ar-final: #aebbb9;
+
+    /* Fontes */
+
+    --fonte-titulo: "Avatar Airbender", "Cinzel", Georgia, serif;
+    --fonte-texto: "Avatar Sub";
+
+    /* Configurações da abertura */
+
+    --duracao-abertura: 320svh;
+
+    --tamanho-avatar: clamp(3.5rem, 15vw, 13rem);
+
+    --zoom-maximo: 2.5;
+    --zoom-final: 3.4;
+
+    --posicao-video: center;
+
+}
+
+
+/* ==========================================
+   03. CONFIGURAÇÕES GERAIS
+========================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
 }
 
 html {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    padding: 0;
-}
-/* --------------------------------------------------------------- */
 
-/* body representa o corpo da página.
- É nele que fica praticamente todo o conteúdo visível do site.
- 
- overflow: controla o excesso de conteúdo;
-y: representa o eixo vertical;
-scroll: permite rolar o conteúdo;
-x: representa o eixo horizontal;
-hidden: esconde o conteúdo que ultrapassa os limites;
-*/
+    background: var(--fundo);
+
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
+}
 
 body {
+
     width: 100%;
-    height: 100%;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    margin: 0;
-    padding: 0;
-    background-color: var(--agua-escuro);
+
+    color: var(--texto);
+
+    font-family: var(--fonte-texto);
+
+    line-height: 1.6;
+
 }
-/* --------------------------------------------------------------- */
-/*
-3.1
-    position: relative- Define o tipo de posicionamento do elemento;
-    static- Posicionamento padrão;
-    relative - Permite deslocar o elemento em relação à sua posição original;
-    absolute - Posiciona em relação ao ancestral posicionado mais próximo;
-    fixed - Fixa o elemento em relação à janela;
-    sticky - Combina comportamento relativo e fixo durante a rolagem;
 
-3.2 display: block - Define como o elemento será exibido;
-    block significa que o elemento se comporta como um bloco;
-    inline: elemento na mesma linha, sem comportamento normal de bloco;
-    inline-block: fica na mesma linha, mas aceita largura e altura;
-    flex: cria um sistema flexível de organização;
-    grid: cria um sistema de organização em linhas e colunas;
-    none: esconde o elemento e remove seu espaço do layout;
+img,
+video {
 
-3.3 top, left, 
-    top: Define a distância em relação à parte superior de referência do posicionamento;
-    left: Define a distância em relação ao lado esquerdo de referência;
+    display: block;
 
-3.4 background-color
-    Define a cor de fundo do elemento.
+    max-width: 100%;
 
-3.5 background-repeat: no-repeat;
-    Controla se a imagem de fundo deve se repetir.
+}
 
-    valores:
-    repeat: repete a imagem;
-    no-repeat: não repete;
-    repeat-x: repete horizontalmente;
-    repeat-y: repete verticalmente;
+h1,
+h2 {
 
-3.6 background-image
-    Define uma imagem como plano de fundo.
+    font-family: var(--fonte-titulo);
 
-3.7 background-position: top center
-    Define onde a imagem será posicionada dentro do elemento.
+    font-weight: 400;
 
-    top: posiciona pela parte superior.
-    center: centraliza horizontalmente.
+    line-height: 1.1;
 
-3.8 background-size: cover;
-    Ela faz a imagem cobrir toda a área disponível do elemento.
+}
 
-3.9 background-size: contain;
-    a imagem inteira fica visível, mas pode sobrar espaço vazio.
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
 
-3.10 overflow: hidden;
-    Esconde tudo que ultrapassar os limites do cabeçalho.
+    outline: 2px solid var(--brilho);
 
-*/
+    outline-offset: 4px;
 
-header {
-    position: relative;
-    display: flex;
+}
+
+
+/* Atalho de acessibilidade */
+
+.pular-link {
+
+    position: fixed;
+
+    top: 0.5rem;
+    left: 50%;
+
+    z-index: 1001;
+
+    padding: 0.5rem 1rem;
+
+    background: var(--fundo);
+
+    color: var(--texto);
+
+    transform: translate(-50%, -200%);
+
+}
+
+.pular-link:focus {
+
+    transform: translate(-50%, 0);
+
+}
+
+
+/* ==========================================
+   04. CABEÇALHO FIXO
+========================================== */
+
+.cabecalho {
+
+    position: absolute;
+
     top: 0;
     left: 0;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 5%;
-    background-color: transparent;
-    background-repeat: no-repeat;
-    background-position: top center;
-    background-size: cover;
-    overflow: hidden;
 
-    justify-content: center;
+    width: 100%;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: space-between;
     align-items: center;
 
-}
+    gap: 1rem;
 
-/* ------------------------------------------------------------------------ */
+    padding: clamp(0.75rem, 2vw, 1.5rem)
+             clamp(1rem, 4vw, 3rem);
 
-nav {
-    display: flex;
-    gap: 30px;
-}
-/* --------------------------------------------------------------------- */
-/* hero banner */
-.hero-banner {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    
-}
+    background: transparent;
 
-.hero-video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-.hero-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: min(var(--altura-degrade), 100%);
-    background: linear-gradient(
-        to bottom,
-        transparent 50%,
-        rgba(0, 0, 0, 0.8) 85%,
-        var(--agua-escuro) 100%
-    );
-    z-index: 1;
-    pointer-events: none;
 }
 
 .logo {
-    position: absolute;
-    left: 40px;
-}
-/* ----------------------------------------- */
-.apresentacao {
-    width: 100%;
-    height: var(--altura-secao);
+
+    width: clamp(80px, 9vw, 120px);
+
+    height: auto;
+
+    filter: drop-shadow(
+        0 2px 8px rgb(0 0 0 / 0.6)
+    );
+
 }
 
-/* cores de fundo dos elementos */
-.agua {
-    background-color: var(--agua-escuro);
-}
 
-.terra {
-    background-color: var(--terra-escuro);
-}
+/* ==========================================
+   05. MENU DE NAVEGAÇÃO
+========================================== */
 
-.fogo {
-    background-color: var(--fogo-escuro);
-}
+.menu {
 
-.ar {
-    background-color: var(--ar-escuro);
-}
-
-/* palco da animação */
-.palco {
-    position: sticky;
-    top: 0;
-    width: 100%;
-    height: 100vh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+
     align-items: center;
-    gap: 30px;
-    padding: 20px;
+
+    gap: clamp(0.25rem, 1.5vw, 1.5rem);
+
+    padding: 0.5rem clamp(0.75rem, 2vw, 1.75rem);
+
+    border: 1px solid rgb(255 255 255 / 0.22);
+
+    border-radius: 999px;
+
+    background:
+
+        linear-gradient(
+            rgb(255 255 255 / 0.1),
+            rgb(255 255 255 / 0.1)
+        ),
+
+        rgb(16 28 32 / 0.5);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    backdrop-filter: blur(14px);
+
+}
+
+/* Links do menu */
+
+.menu a {
+
+    position: relative;
+
+    padding: 0.35rem 0.4rem;
+
+    font-family: var(--fonte-texto);
+
+    font-size: clamp(0.75rem, 1.3vw, 1rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.08em;
+
+    color: var(--fundo);
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.35s ease,
+        text-shadow 0.35s ease;
+
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+
+    color: var(--brilho);
+
+    text-shadow: 0 0 12px var(--brilho);
+
+}
+
+.menu a:hover::after,
+.menu a:focus-visible::after {
+
+    transform: scaleX(1);
+
+}
+
+
+/* ==========================================
+   06. ABERTURA CINEMATOGRÁFICA
+========================================== */
+
+.abertura {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100svh;
+
+    background: var(--fundo);
+
+}
+
+
+/* ==========================================
+   07. HERO BANNER
+========================================== */
+
+.hero-banner {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100svh;
+
     overflow: hidden;
 
-    view-timeline-name: --rolagem;
-    view-timeline-axis: block;
+    z-index: 0;
+
+    background: radial-gradient(
+        circle at 50% 45%,
+        var(--agua),
+        var(--fundo) 75%
+    );
+
 }
 
-/* imagens dos elementos */
 
-.elemento {
-    display:block;
-    width: 500px;
-    max-width: 80vw;
-    max-height: 55vh;
-    object-fit: contain;
-    transform-origin: center;
-    animation: zoomElemento 1ms linear both;
-    animation-timeline: --rolagem;
-    animation-range: contain 0% contain 80%;
-}
+/* Vídeo */
 
-/* animação do zoom */
+.hero-video {
 
-@keyframes zoomElemento {
-    from {
-        transform: scale(var(--zoom-inicial));
-    }
-    to {
-        transform: scale(1);
-    }
-}
+    display: block;
 
-/* informações dos elementos */
-.informacoes {
-    text-align: center;
-    animation: revelarInformacoes 1ms linear both;
-    animation-timeline: --rolagem;
-    animation-range: contain 70% contain 100%;
-}
-
-.informacoes h1 {
-    font-size: clamp(40px, 7vw, 80px);
-    text-transform: uppercase;
-    letter-spacing: 5px;
-}
-
-.informacoes p {
-    font-size: clamp(16px, 2vw, 22px);
-    margin-top: 15px;
-    line-height: 1.6;
-}
-
-/* cores dos titulos */
-
-.agua h1 {
-    color: var(--agua-claro);
-}
-
-.terra h1 {
-    color: var(--terra-claro);
-}
-
-.ar h1 {
-    color: var(--ar-claro);
-}
-
-.fogo h1 {
-    color: var(--fogo-claro);
-}
-
-/* animação dos textos */
-
-@keyframes revelarInformacoes {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* configuração do degrade */
-
-.degrade {
     width: 100%;
-    height: var(--altura-degrade);
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: var(--posicao-video);
+
+    opacity: 1;
+
 }
 
-.degrade-agua-terra {
-    background:linear-gradient(
+
+/* ==========================================
+   08. DEGRADÊ DO VÍDEO
+========================================== */
+
+.hero-banner::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+
         to bottom,
-        var(--agua-escuro) 0%,
-        var(--terra-escuro) 100%
+
+        transparent 0%,
+
+        transparent 50%,
+
+        rgb(16 28 32 / 0.7) 78%,
+
+        var(--fundo) 100%
+
     );
+
+    pointer-events: none;
+
 }
 
-.degrade-terra-fogo {
-    background:linear-gradient(
-        to bottom,
-        var(--terra-escuro) 0%,
-        var(--fogo-escuro) 100%
-    );
+
+/* ==========================================
+   09. CONTAINER DO TÍTULO
+========================================== */
+
+.hero-conteudo {
+
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100vh;
+    height: 100svh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    z-index: 2;
+
+    pointer-events: none;
+
 }
 
-.degrade-fogo-ar {
-    background:linear-gradient(
-        to bottom,
-        var(--fogo-escuro) 0%,
-        var(--ar-escuro) 100%
+
+/* Título AVATAR */
+
+.titulo-avatar {
+
+    font-family: var(--fonte-titulo);
+
+    font-size: var(--tamanho-avatar);
+
+    font-weight: 400;
+
+    color: #ffffff;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    margin: 0;
+
+    opacity: 1;
+
+    transform-origin: center;
+
+    text-shadow: 0 0 24px rgb(0 0 0 / 0.5);
+
+}
+
+
+/* ==========================================
+   10. ANIMAÇÃO CINEMATOGRÁFICA DO TÍTULO
+========================================== */
+
+@keyframes despertar {
+
+    /* Título acompanha a rolagem normalmente */
+
+    0%, 45% {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+        text-shadow:
+            0 0 24px rgb(0 0 0 / 0.5),
+            0 0 0 transparent,
+            0 0 0 transparent,
+            0 0 0 transparent;
+
+    }
+
+
+    /* Início do zoom e brilho */
+
+    62% {
+
+        opacity: 1;
+
+        transform: scale(1.35);
+
+        text-shadow:
+            0 0 10px white,
+            0 0 25px var(--brilho),
+            0 0 45px var(--brilho),
+            0 0 60px var(--brilho);
+
+    }
+
+
+    /* Zoom e brilho máximos */
+
+    80% {
+
+        opacity: 1;
+
+        transform: scale(var(--zoom-maximo));
+
+        text-shadow:
+            0 0 15px white,
+            0 0 40px var(--brilho),
+            0 0 70px var(--brilho),
+            0 0 100px var(--brilho);
+
+    }
+
+
+    /* Ampliação e desaparecimento */
+
+    96%, 100% {
+
+        opacity: 0;
+
+        transform: scale(var(--zoom-final));
+
+        text-shadow:
+            0 0 20px white,
+            0 0 50px var(--brilho),
+            0 0 80px var(--brilho),
+            0 0 120px var(--brilho);
+
+    }
+
+}
+
+
+/* ==========================================
+   11. ANIMAÇÃO VINCULADA À ROLAGEM
+========================================== */
+
+@supports (animation-timeline: view()) and
+          (animation-range: contain 0% contain 100%) {
+
+    .abertura {
+
+        height: 320vh;
+        height: var(--duracao-abertura);
+
+        view-timeline-name: --abertura;
+
+        view-timeline-axis: block;
+
+    }
+
+    .titulo-avatar {
+
+        animation-name: despertar;
+
+        animation-duration: auto;
+
+        animation-timing-function: linear;
+
+        animation-fill-mode: both;
+
+        animation-timeline: --abertura;
+
+        animation-range: contain 0% contain 100%;
+
+    }
+
+}
+
+
+/* ==========================================
+   12. APRESENTAÇÃO DOS ELEMENTOS
+========================================== */
+
+.elemento-secao {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: clip;
+
+    display: grid;
+
+    place-items: center;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 7rem 1.5rem;
+
+    text-align: center;
+
+}
+
+
+/* Halo luminoso dos elementos */
+
+.elemento-secao::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    z-index: -1;
+
+    width: min(100%, 44rem);
+
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+        closest-side,
+        var(--halo),
+        transparent
     );
+
+    translate: -50% -60%;
+
+}
+
+
+/* Container dos elementos */
+
+.palco {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1.25rem;
+
+    max-width: 36rem;
+
+}
+
+
+/* Símbolos */
+
+.simbolo {
+
+    width: clamp(180px, 34vw, 320px);
+
+    height: auto;
+
+    aspect-ratio: 1;
+
+    object-fit: contain;
+
+    border-radius: 50%;
+
+    -webkit-mask-image: radial-gradient(
+        closest-side,
+        #000 78%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        closest-side,
+        #000 78%,
+        transparent 100%
+    );
+
+}
+
+
+/* Títulos */
+
+.palco h2 {
+
+    font-size: clamp(3.5rem, 11vw, 7.5rem);
+
+    text-shadow: 0 0 30px var(--halo);
+
+}
+
+
+/* Descrições */
+
+.palco p {
+
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+
+    text-wrap: balance;
+
+}
+
+
+/* ==========================================
+   13. ELEMENTO ÁGUA
+========================================== */
+
+.agua {
+
+    --halo: rgb(112 190 255 / 0.4);
+
+    background: linear-gradient(
+
+        to bottom,
+
+        var(--fundo) 0%,
+
+        var(--fundo) 12%,
+
+        var(--agua) 42%,
+
+        #1b5375 68%,
+
+        var(--agua-terra) 100%
+
+    );
+
+}
+
+
+/* Efeito visual das marés */
+
+.agua::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: auto 0 12%;
+
+    z-index: -1;
+
+    height: 30%;
+
+    background:
+
+        radial-gradient(
+            50% 18% at 30% 40%,
+            rgb(150 210 255 / 0.2),
+            transparent
+        ),
+
+        radial-gradient(
+            45% 14% at 70% 65%,
+            rgb(190 225 255 / 0.16),
+            transparent
+        ),
+
+        radial-gradient(
+            60% 12% at 45% 85%,
+            rgb(120 180 230 / 0.18),
+            transparent
+        );
+
+}
+
+
+/* ==========================================
+   14. ELEMENTO TERRA
+========================================== */
+
+.terra {
+
+    --halo: rgb(170 190 100 / 0.32);
+
+    background: linear-gradient(
+
+        to bottom,
+
+        var(--agua-terra) 0%,
+
+        var(--terra) 45%,
+
+        #46502b 70%,
+
+        var(--terra-fogo) 100%
+
+    );
+
+}
+
+
+/* Silhueta das montanhas */
+
+.terra::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: auto 0 0;
+
+    z-index: -1;
+
+    height: 42%;
+
+    background: linear-gradient(
+        to bottom,
+        rgb(14 22 10 / 0.5),
+        transparent
+    );
+
+    clip-path: polygon(
+
+        0 62%,
+        12% 30%,
+        21% 52%,
+        34% 8%,
+        47% 55%,
+        58% 34%,
+        70% 60%,
+        82% 14%,
+        92% 46%,
+        100% 32%,
+        100% 100%,
+        0 100%
+
+    );
+
+}
+
+
+/* ==========================================
+   15. ELEMENTO FOGO
+========================================== */
+
+.fogo {
+
+    --halo: rgb(255 130 45 / 0.45);
+
+    background: linear-gradient(
+
+        to bottom,
+
+        var(--terra-fogo) 0%,
+
+        var(--fogo) 38%,
+
+        #8c3a1d 66%,
+
+        var(--fogo-ar) 100%
+
+    );
+
+}
+
+
+/* ==========================================
+   16. ELEMENTO AR
+========================================== */
+
+.ar {
+
+    --halo: rgb(255 248 225 / 0.75);
+
+    color: #16262b;
+
+    background: linear-gradient(
+
+        to bottom,
+
+        var(--fogo-ar) 0%,
+
+        var(--ar) 24%,
+
+        #d9ceb2 58%,
+
+        var(--ar-final) 100%
+
+    );
+
+}
+
+.ar h2 {
+
+    text-shadow: 0 0 24px #fff8e1;
+
+}
+
+
+/* ==========================================
+   17. ANIMAÇÕES DOS ELEMENTOS
+========================================== */
+
+
+/* Entrada suave */
+
+@keyframes surgir {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(4rem) scale(0.85);
+
+        filter: blur(14px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: none;
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+/* Entrada da Terra */
+
+@keyframes erguer {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(7rem) scale(1.08);
+
+        filter: blur(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: none;
+
+        filter: blur(0);
+
+    }
+
+}
+
+
+/* Pulsação do Fogo */
+
+@keyframes chama {
+
+    from {
+
+        opacity: 0.65;
+
+        scale: 0.94;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        scale: 1.06;
+
+    }
+
+}
+
+
+/* Movimento da Água */
+
+@keyframes mare {
+
+    from {
+
+        translate: -4% 0;
+
+    }
+
+    to {
+
+        translate: 4% 0;
+
+    }
+
+}
+
+
+/* Flutuação do Ar */
+
+@keyframes flutuar {
+
+    from {
+
+        translate: 0 -8px;
+
+    }
+
+    to {
+
+        translate: 0 10px;
+
+    }
+
+}
+
+
+/* Aplicação das animações */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .fogo::before {
+
+        animation: chama 3.2s ease-in-out infinite alternate;
+
+    }
+
+    .agua::after {
+
+        animation: mare 7s ease-in-out infinite alternate;
+
+    }
+
+    @supports (animation-timeline: view()) and
+              (animation-range: contain 0% contain 100%) {
+
+        .simbolo,
+        .palco h2,
+        .palco p {
+
+            animation: surgir auto ease-out both;
+
+            animation-timeline: view();
+
+            animation-range: entry 0% cover 24%;
+
+        }
+
+        .palco h2 {
+
+            animation-range: entry 10% cover 26%;
+
+        }
+
+        .palco p {
+
+            animation-range: entry 20% cover 28%;
+
+        }
+
+        .terra .simbolo,
+        .terra .palco h2,
+        .terra .palco p {
+
+            animation-name: erguer;
+
+        }
+
+        .ar .simbolo {
+
+            animation:
+                surgir auto ease-out both,
+                flutuar 6s ease-in-out infinite alternate;
+
+            animation-timeline: view(), auto;
+
+            animation-range: entry 0% cover 24%, normal;
+
+        }
+
+    }
+
+}
+
+
+/* ==========================================
+   18. FORMULÁRIO
+========================================== */
+
+.newsletter {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 2.5rem;
+
+    padding: 18rem 1.5rem 7rem;
+
+    background: linear-gradient(
+
+        to bottom,
+
+        var(--ar-final) 0,
+
+        #4a6066 7rem,
+
+        var(--fundo) 15rem
+
+    );
+
+}
+
+.newsletter h2 {
+
+    max-width: 30rem;
+
+    font-family: var(--fonte-texto);
+
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    text-wrap: balance;
+
+}
+
+.formulario {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: min(100%, 26rem);
+
+}
+
+.formulario label {
+
+    font-size: 0.85rem;
+
+    letter-spacing: 0.12em;
+
+}
+
+.formulario input {
+
+    width: 100%;
+
+    margin-bottom: 1.5rem;
+
+    padding: 0.8rem 0.25rem;
+
+    border: 1px solid rgba(252, 240, 215, 0.45);
+    border-radius: 30px;
+
+    border-bottom: 1px solid rgb(252 240 215 / 0.45);
+
+    background: rgb(255 255 255 / 0.04);
+
+    color: var(--texto);
+
+    font: inherit;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+
+}
+
+.formulario input:focus {
+
+    border-color: var(--brilho);
+
+    box-shadow: 0 6px 14px -8px var(--brilho);
+
+}
+
+.formulario button {
+
+    align-self: center;
+
+    margin-top: 0.5rem;
+
+    padding: 0.85rem 3rem;
+
+    border: 1px solid rgb(245 215 142 / 0.6);
+
+    border-radius: 999px;
+
+    background: transparent;
+
+    color: var(--texto);
+
+    font: inherit;
+
+    letter-spacing: 0.15em;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.35s,
+        color 0.35s,
+        box-shadow 0.35s;
+
+}
+
+.formulario button:hover,
+.formulario button:focus-visible {
+
+    background: var(--brilho);
+
+    color: var(--fundo);
+
+    box-shadow: 0 0 30px rgb(245 215 142 / 0.7);
+
+}
+
+
+/* ==========================================
+   19. RODAPÉ
+========================================== */
+
+.rodape {
+
+    padding: 2rem 1.5rem;
+
+    background: var(--fundo);
+
+    font-size: 0.8rem;
+
+    letter-spacing: 0.1em;
+
+    text-align: center;
+
+}
+
+
+/* ==========================================
+   20. RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .cabecalho {
+
+        flex-direction: column;
+
+        gap: 0.5rem;
+
+    }
+
+    .menu {
+
+        max-width: 100%;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+    .menu a {
+
+        font-size: clamp(0.6rem, 2.5vw, 0.8rem);
+
+    }
+
+    .elemento-secao {
+
+        padding: 8rem 1rem 5rem;
+
+    }
+
+}
+
+
+/* Celulares na horizontal */
+
+@media (max-height: 500px) {
+
+    :root {
+
+        --tamanho-avatar: clamp(3rem, 12vw, 7rem);
+
+    }
+
+    .cabecalho {
+
+        flex-direction: row;
+
+        padding-block: 0.5rem;
+
+    }
+
+    .logo {
+
+        width: 72px;
+
+    }
+
+    .simbolo {
+
+        width: 40vh;
+
+    }
+
+}
+
+
+/* ==========================================
+   21. ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html:not(.animacao-ativa) .abertura {
+
+        height: 100vh;
+        height: 100svh;
+
+    }
+
+    html:not(.animacao-ativa) .hero-video {
+
+        display: none;
+
+    }
+
+    html:not(.animacao-ativa) .titulo-avatar {
+
+        animation: none;
+
+        opacity: 1;
+
+        transform: none;
+
+        text-shadow: 0 0 30px var(--brilho);
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+
+    }
+
 }
